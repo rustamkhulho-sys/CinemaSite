@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="booking-container">
+    <div class="booking-info">
+        <img src="{{ sess.poster }}" alt="{{ sess.title }}">
+        <h2>{{ sess.title }}</h2>
+        <p style="margin-top: 10px;">Сеанс: <b>{{ sess.time }}</b></p>
+        <p>Цена за 1 место: <b>{{ sess.price }} руб.</b></p>
+        <a href="{{ url_for('movie', movie_id=sess.movie_id) }}" class="btn" style="background: #555; margin-top: 20px;">← Назад к сеансам</a>
+    </div>
+
+    <div class="hall">
+        <h3>Выберите места</h3>
+        <div class="screen">ЭКРАН</div>
+        <form method="POST">
+            <div class="seat-grid">
+                {% for row in range(1, 6) %}
+                    <div class="row">
+                        <span class="row-label">{{ row }}</span>
+                        {% for col in range(1, 11) %}
+                            {% if (row, col) in occupied %}
+                                <div class="seat occupied" title="Занято"></div>
+                            {% else %}
+                                <label class="seat">
+                                    <input type="checkbox" name="seat" value="{{ row }}-{{ col }}">
+                                    <span class="seat-num">{{ col }}</span>
+                                </label>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn buy-btn">Купить выбранные билеты</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

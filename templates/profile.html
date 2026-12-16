@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Мои билеты</h2>
+{% if tickets %}
+    <div class="tickets-grid">
+    {% for ticket in tickets %}
+        <div class="ticket">
+            <img src="{{ ticket.poster }}" width="80">
+            <div style="flex-grow: 1;">
+                <h3>{{ ticket.title }}</h3>
+                <p>Сеанс: <b>{{ ticket.time }}</b> | Ряд: <b>{{ ticket.seat_row }}</b>, Место: <b>{{ ticket.seat_col }}</b></p>
+                <p class="date">Куплен: {{ ticket.purchase_date }}</p>
+            </div>
+            <a href="{{ url_for('delete_ticket', ticket_id=ticket.id) }}" class="btn btn-delete" onclick="return confirm('Вы уверены, что хотите вернуть билет?')">Вернуть</a>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; margin-top: 50px;">
+        <p style="font-size: 18px; color: #888;">У вас пока нет билетов.</p>
+        <a href="/" class="btn" style="margin-top: 20px;">Перейти к афише</a>
+    </div>
+{% endif %}
+{% endblock %}

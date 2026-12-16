@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="booking-container">
+    <div class="booking-info">
+        <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+        <h2>{{ movie.title }}</h2>
+        <p style="margin-top: 10px; color: #aaa;">{{ movie.description }}</p>
+        <p style="margin-top: 15px;">Цена за 1 место: <b>{{ movie.price }} руб.</b></p>
+    </div>
+
+    <div class="hall">
+        <h3>Доступные сеансы</h3>
+        <div class="sessions-list">
+            {% for s in sessions %}
+                <a href="{{ url_for('session_view', session_id=s.id) }}" class="session-btn">
+                    🕒 {{ s.time }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
